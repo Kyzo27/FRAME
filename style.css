@@ -1,0 +1,334 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #eee9df;
+    color: #39352f;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    letter-spacing: 5px;
+}
+
+header p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
+.booth {
+    width: min(90%, 550px);
+    margin: 20px auto;
+    text-align: center;
+}
+
+.camera-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #292722;
+    border: 10px solid #fffdf8;
+    box-shadow: 0 5px 20px #0002;
+    overflow: hidden;
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+#camera-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #b8b1a4;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+button {
+    padding: 13px 20px;
+    border: 1px solid #39352f;
+    background: transparent;
+    color: #39352f;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+button:hover:not(:disabled) {
+    background: #39352f;
+    color: white;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#status {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #777064;
+}
+
+
+.filter-section {
+    margin-top: 35px;
+}
+
+.filter-section h2 {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.filter-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-btn {
+    font-size: 10px;
+    padding: 10px 15px;
+}
+
+.filter-btn.active {
+    background: #39352f;
+    color: white;
+}
+
+
+.capture-section {
+    margin-top: 40px;
+    padding-bottom: 50px;
+}
+
+#countdown {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    margin-bottom: 20px;
+    min-height: 50px;
+}
+
+#captureButton {
+    background: #39352f;
+    color: white;
+    padding: 16px 30px;
+    font-size: 12px;
+}
+
+#captureButton:disabled {
+    opacity: 0.4;
+}
+
+.photo-preview {
+    margin-top: 40px;
+}
+
+.photo-preview h2 {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+#capturedPhotos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+#capturedPhotos img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 3px 10px #0002;
+}
+
+
+.strip-section {
+    margin-top: 45px;
+    padding-bottom: 60px;
+}
+
+.strip-section h2 {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+#photoStrip {
+    display: none;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 5px 20px #0002;
+}
+
+.strip-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.strip-controls button {
+    background: #39352f;
+    color: white;
+    font-size: 10px;
+}
+
+.strip-controls button:disabled {
+    opacity: 0.4;
+}
+
+
+
+/* TABLET RESPONSIVENESS */
+@media (max-width: 768px) {
+
+    header {
+        padding: 28px 12px;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    .booth {
+        width: 92%;
+    }
+
+    .camera-container {
+        border-width: 7px;
+    }
+
+    #photoStrip {
+        max-width: 260px;
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 480px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    header {
+        padding: 25px 10px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    header p {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .booth {
+        width: 94%;
+        margin: 10px auto;
+    }
+
+    .camera-container {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        border-width: 6px;
+    }
+
+    video {
+        object-fit: cover;
+    }
+
+    .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .controls button {
+        width: 100%;
+        padding: 13px 5px;
+        font-size: 10px;
+    }
+
+    #switchCamera {
+        grid-column: 1 / -1;
+    }
+
+    .filter-options {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 5px 2px 12px;
+        scrollbar-width: none;
+    }
+
+    .filter-options::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter-btn {
+        flex: 0 0 auto;
+    }
+
+    #countdown {
+        font-size: 34px;
+    }
+
+    #captureButton {
+        width: 100%;
+        padding: 17px 10px;
+    }
+
+    #capturedPhotos {
+        gap: 8px;
+    }
+
+    #photoStrip {
+        max-width: 75%;
+    }
+
+    .strip-controls {
+        flex-direction: column;
+    }
+
+    .strip-controls button {
+        width: 100%;
+        padding: 15px;
+    }
+}

@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRAME. | Digital Photo Booth</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>FRAME.</h1>
+        <p>YOUR LITTLE CORNER OF MEMORIES.</p>
+    </header>
+
+    <main>
+        <section class="booth">
+            <div class="camera-container">
+                <video id="camera" autoplay playsinline></video>
+                <div id="camera-placeholder">
+                    CAMERA PREVIEW
+                </div>
+            </div>
+
+           
+
+<div class="controls">
+    <button id="startCamera">START CAMERA</button>
+    <button id="stopCamera" disabled>STOP CAMERA</button>
+    <button id="switchCamera" disabled>SWITCH CAMERA</button>
+</div>
+
+
+<section class="filter-section">
+    <h2>CHOOSE YOUR MOOD</h2>
+
+    <div class="filter-options">
+        <button class="filter-btn active" data-filter="none">NORMAL</button>
+        <button class="filter-btn" data-filter="bw">B&W</button>
+        <button class="filter-btn" data-filter="rio">RIO</button>
+        <button class="filter-btn" data-filter="portra">PORTRA</button>
+        <button class="filter-btn" data-filter="retro">RETRO</button>
+        <button class="filter-btn" data-filter="sepia">SEPIA</button>
+    </div>
+</section>
+
+
+<section class="capture-section">
+    <div id="countdown">READY?</div>
+
+    <button id="captureButton" disabled>
+        TAKE FOUR PHOTOS
+    </button>
+
+   
+<div class="photo-preview">
+    <h2>YOUR SHOTS</h2>
+    <div id="capturedPhotos"></div>
+</div>
+
+<section class="strip-section">
+    <h2>YOUR PHOTO STRIP</h2>
+
+    <canvas id="photoStrip"></canvas>
+
+    <div class="strip-controls">
+        <button id="generateStrip" disabled>
+            GENERATE PHOTO STRIP
+        </button>
+
+        <button id="downloadStrip" disabled>
+            DOWNLOAD PNG
+        </button>
+    </div>
+</section>
+
+</section>
+
+
+            <p id="status">Camera is currently off.</p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
